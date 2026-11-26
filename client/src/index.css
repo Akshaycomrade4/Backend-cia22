@@ -1,0 +1,82 @@
+/* Mobile-first styles: base rules are for phones, the media query adds wider layouts. */
+:root {
+  --primary: #2563eb;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; color: var(--text); background: #f5f7fb; line-height: 1.5; }
+h1 { font-size: 1.5rem; margin: 0.4rem 0; }
+h2 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+h3 { font-size: 1rem; margin: 0.5rem 0 0.25rem; }
+a { color: var(--primary); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+.page { padding: 1.25rem 1rem 2rem; }
+.narrow { max-width: 720px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.center { text-align: center; }
+.spread { display: flex; justify-content: space-between; align-items: center; }
+.success-text { color: #15803d; font-weight: 600; }
+.description { white-space: pre-wrap; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin: 1rem 0; }
+
+/* Buttons */
+.btn { display: inline-block; padding: 0.6rem 1.1rem; border: 1px solid transparent; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-secondary { background: #e0ecff; color: #1d4ed8; border-color: #bfd4ff; }
+.btn-light { background: #fff; border-color: var(--border); }
+.btn-sm { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+.btn-block { width: 100%; margin-top: 1rem; }
+.link-btn { background: none; border: none; color: var(--primary); font: inherit; cursor: pointer; margin-top: 0.75rem; }
+
+/* Forms */
+label { display: block; font-weight: 600; font-size: 0.9rem; margin: 0.9rem 0 0.3rem; }
+input, select, textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font: inherit; background: #fff; }
+.invalid { border-color: #dc2626; }
+.field-error { color: #dc2626; font-size: 0.85rem; margin: 0.25rem 0 0; }
+.alert { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 0.75rem 1rem; border-radius: 8px; margin: 0.75rem 0; }
+
+/* Navbar: links wrap onto a second line on small screens */
+.navbar { background: #fff; border-bottom: 1px solid var(--border); }
+.navbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1rem; }
+.brand { font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+.navbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.navbar nav a { color: var(--text); text-decoration: none; }
+.navbar nav a.active { color: var(--primary); font-weight: 700; }
+
+.auth-page { display: flex; justify-content: center; padding: 2rem 1rem; }
+.auth-card { width: 100%; max-width: 420px; }
+
+/* Issue list */
+.page-header { display: flex; flex-direction: column; gap: 0.75rem; }
+.filters { display: grid; gap: 0.6rem; padding: 0.9rem; }
+.issue-grid { display: grid; gap: 1rem; }
+.issue-card { display: block; margin: 0; color: inherit; text-decoration: none; }
+.issue-card:hover { border-color: var(--primary); }
+
+/* Status badges */
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+.badge-open { background: #fef3c7; color: #92400e; }
+.badge-assigned { background: #ede9fe; color: #5b21b6; }
+.badge-in-progress { background: #e0f2fe; color: #075985; }
+.badge-resolved { background: #dcfce7; color: #166534; }
+
+/* Issue detail */
+.admin-panel { border-top: 4px solid #f59e0b; }
+.inline-form { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { display: grid; grid-template-columns: 95px 1fr; gap: 0.75rem; align-items: start; padding: 0.6rem 0 0.6rem 0.75rem; border-left: 2px solid var(--border); }
+.timeline .badge { justify-self: start; margin-top: 0.15rem; }
+.timeline p { margin: 0; }
+
+/* Tablets and laptops */
+@media (min-width: 640px) {
+  .page-header { flex-direction: row; justify-content: space-between; align-items: center; }
+  .filters { grid-template-columns: 3fr 1fr; }
+  .issue-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+}
